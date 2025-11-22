@@ -1,7 +1,7 @@
 name: Bump cacert.pem
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     # Run daily
     - cron: "0 0 * * *"
@@ -12,7 +12,7 @@ permissions:
 jobs:
   bump:
     if: github.repository_owner == 'certifi'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write  # for peter-evans/create-pull-request to create branch
       pull-requests: write  # for peter-evans/create-pull-request to create a PR
@@ -29,7 +29,8 @@ jobs:
           fi
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        uses: 
+          peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e     # v7.0.8
         with:
           commit-message: "${{ steps.update-date.outputs.DATE }}"
           title: "${{ steps.update-date.outputs.DATE }}"

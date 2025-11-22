@@ -1,6 +1,6 @@
 name: Lock Issues
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     - cron: '0 0 * * *'
 
@@ -9,7 +9,7 @@ permissions: {}
 jobs:
   lock:
     if: github.repository_owner == 'certifi'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       issues: write
     steps:
